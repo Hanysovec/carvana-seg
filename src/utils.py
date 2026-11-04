@@ -66,7 +66,7 @@ def show_cutouts(model, ds, indices, img_dir, device, threshold=0.5):
         prob = F.interpolate(prob, size=(img.height, img.width), mode="bilinear", align_corners=False)
         mask = (prob[0, 0] > threshold).cpu().numpy()
         arr = np.array(img)
-        out = np.full_like(arr, 255)
+        out = np.full_like(arr, [0, 255, 0], dtype=np.uint8)
         out[mask] = arr[mask]
         ax[0, k].imshow(arr)
         ax[1, k].imshow(out)
