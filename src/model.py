@@ -1,4 +1,5 @@
 from torch import nn
+from .unet import ResUNet
 
 
 class BaselineSegNet(nn.Module):

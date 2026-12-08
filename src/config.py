@@ -19,6 +19,9 @@ class Config:
     scheduler: str = "none"
     warmup_epochs: int = 0
     grad_clip: float = 0.0
+    model: str = "baseline"
+    drop_path: float = 0.0
+    dropout: float = 0.0
 
     def save(self, path):
         Path(path).write_text(json.dumps(asdict(self), indent=2))

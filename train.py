@@ -10,6 +10,7 @@ from src.model import BaselineSegNet
 from src.runlog import RunLogger
 from src.trainer import fit_cfg
 from src.utils import set_seed
+from src.model import build_model
 
 ROOT = Path(__file__).resolve().parent
 
@@ -36,7 +37,7 @@ def main():
     val_loader = DataLoader(val_ds, shuffle=False, **kw)
 
     logger = RunLogger(ROOT / "runs", cfg)
-    model = BaselineSegNet(cfg.channels).to(device)
+    model = build_model(cfg).to(device)
     fit_cfg(model, train_loader, val_loader, cfg, device, ckpt_path=logger.dir / "best.pt", logger=logger)
 
 
