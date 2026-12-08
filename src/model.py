@@ -20,3 +20,10 @@ class BaselineSegNet(nn.Module):
 
     def forward(self, x):
         return self.decoder(self.encoder(x))
+
+def build_model(cfg):
+    if cfg.model == "baseline":
+        return BaselineSegNet(cfg.channels)
+    if cfg.model == "resunet":
+        return ResUNet(cfg.channels, cfg.drop_path, cfg.dropout)
+    raise ValueError(cfg.model)
