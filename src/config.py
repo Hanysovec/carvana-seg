@@ -14,6 +14,11 @@ class Config:
     weight_decay: float = 0.0
     num_workers: int = 2
     channels: tuple = (16, 32, 64, 128, 256)
+    loss: str = "bce"
+    optimizer: str = "adam"
+    scheduler: str = "none"
+    warmup_epochs: int = 0
+    grad_clip: float = 0.0
 
     def save(self, path):
         Path(path).write_text(json.dumps(asdict(self), indent=2))
