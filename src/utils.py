@@ -4,6 +4,7 @@ import numpy as np
 import torch.nn.functional as F
 from PIL import Image
 from .dataset import MEAN, STD
+import random
 
 
 def denormalize(x):
@@ -73,3 +74,8 @@ def show_cutouts(model, ds, indices, img_dir, device, threshold=0.5):
         ax[0, k].axis("off")
         ax[1, k].axis("off")
     plt.show()
+
+def set_seed(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
