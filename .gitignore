@@ -11,3 +11,4 @@ kaggle.json
 checkpoints/*
 !checkpoints/baseline5.pt
 !checkpoints/history.json
+runs/**/*.pt
