@@ -2,6 +2,7 @@ import time
 import torch
 from .engine import train_one_epoch, evaluate
 from .optim import build_loss, build_optimizer, build_scheduler
+from .augment import build_augment
 
 
 def fit_cfg(model, train_loader, val_loader, cfg, device, ckpt_path=None, logger=None):
@@ -9,12 +10,13 @@ def fit_cfg(model, train_loader, val_loader, cfg, device, ckpt_path=None, logger
     optimizer = build_optimizer(model, cfg.optimizer, cfg.lr, cfg.weight_decay)
     steps = len(train_loader)
     scheduler = build_scheduler(optimizer, cfg.scheduler, cfg.epochs * steps, cfg.warmup_epochs * steps)
+    augment = build_augment(cfg.aug)
     history = {"train": [], "val": []}
     best = 0.0
     for epoch in range(1, cfg.epochs + 1):
         t0 = time.time()
         lr_start = optimizer.param_groups[0]["lr"]
-        tr = train_one_epoch(model, train_loader, criterion, optimizer, device, scheduler=scheduler, grad_clip=cfg.grad_clip)
+        tr = train_one_epoch(model, train_loader, criterion, optimizer, device, scheduler=scheduler, grad_clip=cfg.grad_clip, augment=augment)
         va = evaluate(model, val_loader, criterion, device)
         history["train"].append(tr)
         history["val"].append(va)

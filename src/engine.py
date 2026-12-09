@@ -9,12 +9,14 @@ def summarize(loss_sum, n, inter, pred_sum, target_sum, pixels):
     return {"loss": loss_sum / n, "dice": dice, "iou": iou, "acc": acc}
 
 
-def train_one_epoch(model, loader, criterion, optimizer, device, scheduler=None, grad_clip=0.0):
+def train_one_epoch(model, loader, criterion, optimizer, device, scheduler=None, grad_clip=0.0, augment=None):
     model.train()
     loss_sum, n, pixels = 0.0, 0, 0
     inter = pred_sum = target_sum = 0.0
     for x, y in loader:
         x, y = x.to(device), y.to(device)
+        if augment is not None:
+            x, y = augment(x, y)
         optimizer.zero_grad()
         logits = model(x)
         loss = criterion(logits, y)

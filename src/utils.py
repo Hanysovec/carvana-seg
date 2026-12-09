@@ -79,3 +79,12 @@ def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+
+def show_overlay(x, y, n=8):
+    x = denormalize(x[:n])
+    fig, ax = plt.subplots(1, n, figsize=(3 * n, 2.5))
+    for i in range(n):
+        ax[i].imshow(x[i].permute(1, 2, 0))
+        ax[i].imshow(y[i, 0], alpha=0.4, cmap="Reds")
+        ax[i].axis("off")
+    plt.show()
