@@ -1,5 +1,6 @@
 import math
 import torch
+import torch.nn.functional as F
 from torch import nn
 
 
@@ -19,11 +20,35 @@ class BCEDiceLoss(nn.Module):
         return bce + self.dice_weight * (1 - dice.mean())
 
 
+class BoundaryBCEDiceLoss(nn.Module):
+    def __init__(self, band=2, boundary_weight=4.0, dice_weight=1.0, eps=1.0):
+        super().__init__()
+        self.band = band
+        self.boundary_weight = boundary_weight
+        self.dice_weight = dice_weight
+        self.eps = eps
+
+    def forward(self, logits, target):
+        with torch.no_grad():
+            k = self.band
+            dil = F.max_pool2d(target, 2 * k + 1, stride=1, padding=k)
+            ero = 1 - F.max_pool2d(1 - target, 2 * k + 1, stride=1, padding=k)
+            w = 1 + self.boundary_weight * (dil - ero)
+        bce = (F.binary_cross_entropy_with_logits(logits, target, reduction="none") * w).sum() / w.sum()
+        p = torch.sigmoid(logits)
+        inter = (p * target).sum(dim=(1, 2, 3))
+        denom = p.sum(dim=(1, 2, 3)) + target.sum(dim=(1, 2, 3))
+        dice = (2 * inter + self.eps) / (denom + self.eps)
+        return bce + self.dice_weight * (1 - dice.mean())
+
+
 def build_loss(name):
     if name == "bce":
         return nn.BCEWithLogitsLoss()
     if name == "bce_dice":
         return BCEDiceLoss()
+    if name == "bce_dice_boundary":
+        return BoundaryBCEDiceLoss()
     raise ValueError(name)
 
 

@@ -23,6 +23,8 @@ class Config:
     drop_path: float = 0.0
     dropout: float = 0.0
     aug: str = "none"
+    se: bool = False
+    attn: bool = False
 
     def save(self, path):
         Path(path).write_text(json.dumps(asdict(self), indent=2))
