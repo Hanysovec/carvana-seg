@@ -1,5 +1,6 @@
 import torch
 import time
+import random
 from .utils import seg_counts, dice_iou
 
 
@@ -93,3 +94,19 @@ def per_sample_dice(model, loader, device):
         denom = p.sum(dim=(1, 2, 3)) + y.sum(dim=(1, 2, 3))
         out.append((2 * inter + 1e-7) / (denom + 1e-7))
     return torch.cat(out)
+
+@torch.no_grad()
+def evaluate_perturbed(model, loader, device, perturb, seed=0):
+    model.eval()
+    random.seed(seed)
+    torch.manual_seed(seed)
+    inter = pred_sum = target_sum = 0.0
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        x, y = perturb(x, y)
+        logits = model(x)
+        i, p, t = seg_counts(logits, y)
+        inter += i
+        pred_sum += p
+        target_sum += t
+    return dice_iou(inter, pred_sum, target_sum)
