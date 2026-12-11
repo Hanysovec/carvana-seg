@@ -25,5 +25,5 @@ def build_model(cfg):
     if cfg.model == "baseline":
         return BaselineSegNet(cfg.channels)
     if cfg.model == "resunet":
-        return ResUNet(cfg.channels, cfg.drop_path, cfg.dropout)
+        return ResUNet(cfg.channels, cfg.drop_path, cfg.dropout, cfg.se, cfg.attn)
     raise ValueError(cfg.model)
