@@ -124,7 +124,7 @@ Each run creates `runs/<name>-<timestamp>/` with `config.json`, `env.json`, `met
 python scripts/eval_test.py
 ```
 
-The notebook [`notebooks/project_milestone1.ipynb`](notebooks/project_milestone1.ipynb) walks through the whole development process: data inspection, DataLoader benchmarks, overfit sanity checks and the experiments. It is written in Czech.
+The notebook [`notebooks/carvana_segmentation.ipynb`](notebooks/carvana_segmentation.ipynb) walks through the whole development process: data inspection, DataLoader benchmarks, overfit sanity checks and the experiments. It is written in Czech.
 
 Tested with Python 3.14 and PyTorch 2.15 on macOS (Apple Silicon).
 
